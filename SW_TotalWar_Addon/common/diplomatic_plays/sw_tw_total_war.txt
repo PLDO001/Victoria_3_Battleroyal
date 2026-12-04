@@ -1,0 +1,11 @@
+# Dedicated diplomatic play to avoid overriding vanilla play definitions.
+sw_tw_total_war = {
+    requires_interest_marker = no
+    mirror_war_goal = yes
+    allow_negotiated_peace = no
+    initiator_can_add_war_goals = no
+    target_can_add_war_goals = no
+    war_goal = sw_tw_annex_country
+    selectable_in_lens = { always = no }
+    possible = { always = yes }
+}

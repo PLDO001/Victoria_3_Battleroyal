@@ -1,0 +1,5 @@
+﻿# The percentage displayed in the country modifiers panel is supplied by
+# add_modifier { multiplier = var:sw_tw_peace_chance }. No gameplay bonus.
+sw_tw_peace_chance_display_modifier = {
+    country_sw_tw_weekly_war_chance_add = 0.01
+}

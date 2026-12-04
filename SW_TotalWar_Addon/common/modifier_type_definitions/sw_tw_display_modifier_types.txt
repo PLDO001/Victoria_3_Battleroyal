@@ -1,0 +1,8 @@
+﻿# A numeric UI-only label, not a gameplay buff.
+# 0.01 * multiplier (0..100) -> displays 0%..100% on country modifier page.
+country_sw_tw_weekly_war_chance_add = {
+    decimals = 0
+    percent = yes
+    color = neutral
+    script_only = yes
+}

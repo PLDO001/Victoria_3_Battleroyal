@@ -1,0 +1,1 @@
+v0.2.4: Default auto-start on new campaigns; monthly one-time fallback; pause/resume state; timed scheduler guard; defend-side filter relaxation; manual force-war diagnostic; debug country variables. NOT ENGINE TESTED.

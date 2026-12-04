@@ -1,0 +1,50 @@
+sw_tw_enable_total_war = {
+    is_shown = {
+        is_player = yes
+        NOT = { has_global_variable = sw_tw_enabled }
+    }
+    possible = { always = yes }
+    when_taken = {
+        set_global_variable = sw_tw_initialized
+        remove_global_variable = sw_tw_disabled
+        set_global_variable = sw_tw_enabled
+        every_country = {
+            limit = { is_player = no }
+            remove_variable = sw_tw_peace_chance
+            remove_modifier = sw_tw_peace_chance_display_modifier
+            remove_variable = sw_tw_conscript_assist_done
+            sw_tw_queue_weekly_attack_effect = yes
+        }
+    }
+}
+
+sw_tw_disable_total_war = {
+    is_shown = {
+        is_player = yes
+        has_global_variable = sw_tw_enabled
+    }
+    possible = { always = yes }
+    when_taken = {
+        set_global_variable = sw_tw_initialized
+        set_global_variable = sw_tw_disabled
+        remove_global_variable = sw_tw_enabled
+        every_country = {
+            limit = { is_player = no }
+            remove_variable = sw_tw_peace_chance
+            remove_modifier = sw_tw_peace_chance_display_modifier
+            remove_variable = sw_tw_conscript_assist_done
+            remove_modifier = sw_tw_emergency_conscription_modifier
+        }
+    }
+}
+
+# Optional debug button. When used it ignores probability and selects any
+# peaceful pair of neighbouring AI countries. If this also fails, inspect logs.
+sw_tw_test_one_ai_war = {
+    is_shown = {
+        is_player = yes
+        has_global_variable = sw_tw_enabled
+    }
+    possible = { always = yes }
+    when_taken = { sw_tw_force_test_war_effect = yes }
+}

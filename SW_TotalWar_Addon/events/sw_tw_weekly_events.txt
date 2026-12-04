@@ -1,0 +1,20 @@
+namespace = sw_tw_weekly
+
+# Hidden, per-country recurring 7-day event. Using a timed event rather
+# than a fictitious on_weekly_pulse_country hook keeps the 1.13 mod portable.
+sw_tw_weekly.1 = {
+    type = country_event
+    hidden = yes
+    immediate = {
+        # Remove the queue guard first; only requeue if the mod is enabled.
+        remove_variable = sw_tw_weekly_tick_pending
+        if = {
+            limit = {
+                has_global_variable = sw_tw_enabled
+                is_player = no
+            }
+            sw_tw_weekly_attack_effect = yes
+            sw_tw_queue_weekly_attack_effect = yes
+        }
+    }
+}

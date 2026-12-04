@@ -1,0 +1,238 @@
+# v0.2.4: default AUTO-ON for fresh campaigns and once for old saves.
+# Global sw_tw_initialized ensures this cannot silently reactivate after Pause.
+sw_tw_autostart_effect = {
+    if = {
+        limit = {
+            NOT = { has_global_variable = sw_tw_initialized }
+        }
+        set_global_variable = sw_tw_initialized
+        if = {
+            limit = { NOT = { has_global_variable = sw_tw_disabled } }
+            set_global_variable = sw_tw_enabled
+            every_country = {
+                limit = { is_player = no }
+                # Clear a potentially stale scheduling flag from 0.2.3.
+                remove_variable = sw_tw_weekly_tick_pending
+                sw_tw_queue_weekly_attack_effect = yes
+            }
+        }
+    }
+}
+
+# Total War v0.2.2 — weekly chance growth and neighbor fallback.
+# Progression: <25% = +1pp/week, 25-49% = +6pp/week,
+#              50-74% = +11pp/week, 75-99% = +16pp/week.
+# Percentages are points, not multipliers. Maximum is 100%.
+
+sw_tw_queue_weekly_attack_effect = {
+    if = {
+        limit = {
+            has_global_variable = sw_tw_enabled
+            is_player = no
+            NOT = { has_variable = sw_tw_weekly_tick_pending }
+        }
+        set_variable = { name = sw_tw_weekly_tick_pending value = 1 days = 14 }
+        trigger_event = { id = sw_tw_weekly.1 days = 7 }
+    }
+}
+
+# Executed only in the attacker country's scope, once an enemy state
+# has been selected and its owner is currently the scoped country.
+sw_tw_attack_selected_neighbor_effect = {
+    # Diagnostic: proves that the target-selection branch was reached.
+    scope:sw_tw_attacker = {
+        set_variable = { name = sw_tw_last_play_attempt days = 120 }
+    }
+    create_diplomatic_play = {
+        name = sw_tw_total_war_play_name
+        type = sw_tw_total_war
+        initiator = scope:sw_tw_attacker
+        war = yes
+        add_war_goal = {
+            holder = scope:sw_tw_attacker
+            type = sw_tw_annex_country
+            country = this
+            primary_demand = yes
+        }
+    }
+    scope:sw_tw_attacker = {
+        # An attempted diplomatic play starts the 90-day cooldown.
+        remove_variable = sw_tw_peace_chance
+        remove_modifier = sw_tw_peace_chance_display_modifier
+        set_variable = { name = sw_tw_recent_attack value = 1 days = 90 }
+    }
+}
+
+# Refresh a visible country modifier using the same numeric variable as the
+# weekly roll.  This is a snapshot each 7 days, not a new random roll.
+# During war / after an attack the counter is unset and the marker disappears.
+sw_tw_update_chance_display_effect = {
+    remove_modifier = sw_tw_peace_chance_display_modifier
+    if = {
+        limit = {
+            has_global_variable = sw_tw_enabled
+            is_player = no
+            is_at_war = no
+            has_variable = sw_tw_peace_chance
+        }
+        add_modifier = {
+            name = sw_tw_peace_chance_display_modifier
+            multiplier = var:sw_tw_peace_chance
+        }
+    }
+}
+
+sw_tw_weekly_attack_effect = {
+    # Diagnostic: proves that this country's scheduled event is running.
+    if = {
+        limit = { NOT = { has_variable = sw_tw_weekly_tick_count } }
+        set_variable = { name = sw_tw_weekly_tick_count value = 0 }
+    }
+    change_variable = { name = sw_tw_weekly_tick_count add = 1 }
+    if = {
+        limit = { is_at_war = yes }
+        # Peace streak ends during wartime. Also allows emergency recruiting.
+        remove_variable = sw_tw_peace_chance
+        sw_tw_update_chance_display_effect = yes
+        sw_tw_wartime_conscription_effect = yes
+    }
+    else = {
+        # Re-arm a one-shot wartime guard when a war ends.
+        remove_variable = sw_tw_conscript_assist_done
+        remove_modifier = sw_tw_emergency_conscription_modifier
+
+        if = {
+            limit = { NOT = { has_variable = sw_tw_peace_chance } }
+            set_variable = { name = sw_tw_peace_chance value = 0 }
+        }
+        # Thresholds are based on the PREVIOUS week's accumulated chance.
+        if = {
+            limit = { var:sw_tw_peace_chance >= 75 }
+            change_variable = { name = sw_tw_peace_chance add = 16 }
+        }
+        else_if = {
+            limit = { var:sw_tw_peace_chance >= 50 }
+            change_variable = { name = sw_tw_peace_chance add = 11 }
+        }
+        else_if = {
+            limit = { var:sw_tw_peace_chance >= 25 }
+            change_variable = { name = sw_tw_peace_chance add = 6 }
+        }
+        else = {
+            change_variable = { name = sw_tw_peace_chance add = 1 }
+        }
+        clamp_variable = { name = sw_tw_peace_chance min = 0 max = 100 }
+
+        if = {
+            limit = {
+                aggressive_diplomatic_plays_permitted = yes
+                NOT = { has_variable = sw_tw_recent_attack }
+            }
+            random = {
+                chance = { value = var:sw_tw_peace_chance }
+                save_scope_as = sw_tw_attacker
+                set_variable = { name = sw_tw_last_successful_roll days = 120 }
+                # Phase A: only choose weaker neighboring countries, if any.
+                if = {
+                    limit = {
+                        any_neighbouring_state = {
+                            owner ?= {
+                                NOT = { this = scope:sw_tw_attacker }
+                                is_at_war = no
+                                army_power_projection < scope:sw_tw_attacker.army_power_projection
+                            }
+                        }
+                    }
+                    random_neighbouring_state = {
+                        limit = {
+                            owner ?= {
+                                NOT = { this = scope:sw_tw_attacker }
+                                is_at_war = no
+                                army_power_projection < scope:sw_tw_attacker.army_power_projection
+                            }
+                        }
+                        owner = { sw_tw_attack_selected_neighbor_effect = yes }
+                    }
+                }
+                # Phase B: if no weaker neighbor, choose ANY valid neighbor.
+                else = {
+                    random_neighbouring_state = {
+                        limit = {
+                            owner ?= {
+                                NOT = { this = scope:sw_tw_attacker }
+                                is_at_war = no
+                            }
+                        }
+                        owner = { sw_tw_attack_selected_neighbor_effect = yes }
+                    }
+                }
+            }
+        }
+        # Update the country page after the roll, so an actual attack removes
+        # the badge rather than showing the old probability.
+        sw_tw_update_chance_display_effect = yes
+    }
+}
+
+# Emergency conscripts only for AI countries currently at war and with
+# army_size == 0 (regular units; excludes conscripts in Vic3 scripting).
+# One grant per war, restored only after a peaceful weekly tick.
+sw_tw_wartime_conscription_effect = {
+    if = {
+        limit = {
+            is_player = no
+            is_at_war = yes
+            army_size <= 0
+            NOT = { has_variable = sw_tw_conscript_assist_done }
+            capital ?= { always = yes }
+        }
+        set_variable = { name = sw_tw_conscript_assist_done value = 1 }
+        add_modifier = {
+            name = sw_tw_emergency_conscription_modifier
+            days = 365
+        }
+        # Identify this country's own capital state region and strategic HQ.
+        capital = {
+            state_region = { save_scope_as = sw_tw_conscript_state_region }
+            region = { save_scope_as = sw_tw_conscript_hq_region }
+        }
+        # 4 conscript-designated battalions. Conscription still needs
+        # civilian workers, laws, an army mobilization and AI management.
+        create_military_formation = {
+            name = "Total War Emergency Conscripts"
+            type = army
+            hq_region = scope:sw_tw_conscript_hq_region
+            combat_unit = {
+                type = unit_type:combat_unit_type_irregular_infantry
+                service_type = conscript
+                state_region = scope:sw_tw_conscript_state_region
+                count = 4
+            }
+        }
+    }
+}
+
+# Used ONLY by the explicit manual TEST decision to isolate play creation from the timer/RNG.
+sw_tw_force_test_war_effect = {
+    random_country = {
+        limit = {
+            is_player = no
+            is_at_war = no
+            any_neighbouring_state = {
+                owner ?= {
+                    is_at_war = no
+                }
+            }
+        }
+        save_scope_as = sw_tw_attacker
+        random_neighbouring_state = {
+            limit = {
+                owner ?= {
+                    NOT = { this = scope:sw_tw_attacker }
+                    is_at_war = no
+                }
+            }
+            owner = { sw_tw_attack_selected_neighbor_effect = yes }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+# Auto-start once at the beginning of a new campaign.
+# Important: the existing 0.2.3 only ran after the PLAYER clicked a decision.
+on_game_started_after_lobby = {
+    on_actions = { sw_tw_autostart_on_action }
+}
+
+sw_tw_autostart_on_action = {
+    effect = {
+        sw_tw_autostart_effect = yes
+    }
+}
+
+# Monthly watchdog provides a one-time migration path for saves in which
+# the Total War add-on was installed AFTER the campaign was created.
+on_monthly_pulse_country = {
+    on_actions = { sw_tw_country_tick }
+}
+
+sw_tw_country_tick = {
+    effect = {
+        sw_tw_autostart_effect = yes
+        sw_tw_queue_weekly_attack_effect = yes
+    }
+}

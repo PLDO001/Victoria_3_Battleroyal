@@ -1,0 +1,14 @@
+{
+  "name": "Shattered World — Total War Add-on",
+  "id": "",
+  "version": "0.2.4-autostart-diagnostics",
+  "supported_game_version": "1.13.*",
+  "short_description": "Experimental auto-enabled total war + weekly chance; diagnostic AI war decision.",
+  "tags": [
+    "Gameplay"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

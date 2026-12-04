@@ -1,0 +1,6 @@
+# Temporary drafting support while a country has no professional army.
+# This does not bypass all conscription-cap limits or mobilization rules.
+sw_tw_emergency_conscription_modifier = {
+    state_conscription_rate_add = 0.05
+    state_building_conscription_center_max_level_add = 5
+}
