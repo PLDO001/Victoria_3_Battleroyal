@@ -1,24 +1,52 @@
-# Auto-start once at the beginning of a new campaign.
-# Important: the existing 0.2.3 only ran after the PLAYER clicked a decision.
 on_game_started_after_lobby = {
     on_actions = { sw_tw_autostart_on_action }
 }
-
 sw_tw_autostart_on_action = {
-    effect = {
-        sw_tw_autostart_effect = yes
-    }
+    effect = { sw_tw_autostart_effect = yes }
 }
 
-# Monthly watchdog provides a one-time migration path for saves in which
-# the Total War add-on was installed AFTER the campaign was created.
+# Append, do not replace vanilla's monthly pulse.
 on_monthly_pulse_country = {
     on_actions = { sw_tw_country_tick }
 }
-
 sw_tw_country_tick = {
     effect = {
         sw_tw_autostart_effect = yes
         sw_tw_queue_weekly_attack_effect = yes
+    }
+}
+
+# Timed country-scoped on_action, not a hidden country event.
+sw_tw_v025_weekly_pulse = {
+    effect = {
+        remove_variable = sw_tw_v025_tick_pending
+        if = {
+            limit = { has_global_variable = sw_tw_enabled is_player = no }
+            sw_tw_weekly_attack_effect = yes
+            sw_tw_queue_weekly_attack_effect = yes
+        }
+    }
+}
+
+# Observe war/play state a day after the scripted create call.
+# This is a confirmation of entering a conflict, not proof of annexation.
+sw_tw_v025_verify_attack = {
+    effect = {
+        remove_variable = sw_tw_v025_verification_pending
+        if = {
+            limit = {
+                OR = {
+                    is_at_war = yes
+                    is_diplomatic_play_committed_participant = yes
+                }
+            }
+            set_variable = { name = sw_tw_last_play_confirmed value = 1 days = 120 }
+            remove_variable = sw_tw_peace_chance
+            remove_modifier = sw_tw_peace_chance_display_modifier
+            set_variable = { name = sw_tw_recent_attack value = 1 days = 90 }
+        }
+        else = {
+            set_variable = { name = sw_tw_last_play_failed value = 1 days = 120 }
+        }
     }
 }

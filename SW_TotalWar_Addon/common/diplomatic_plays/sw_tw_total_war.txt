@@ -5,6 +5,7 @@ sw_tw_total_war = {
     allow_negotiated_peace = no
     initiator_can_add_war_goals = no
     target_can_add_war_goals = no
+    texture = "gfx/interface/icons/war_goals/annex_country.dds"
     war_goal = sw_tw_annex_country
     selectable_in_lens = { always = no }
     possible = { always = yes }

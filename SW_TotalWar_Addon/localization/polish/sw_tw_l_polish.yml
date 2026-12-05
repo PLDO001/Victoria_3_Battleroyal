@@ -1,6 +1,6 @@
 ﻿l_polish:
  sw_tw_enable_total_war:0 "Uruchom wojnę totalną"
- sw_tw_enable_total_war_desc:0 "Szansa AI na próbę wojny rośnie co tydzień: +1 pp, od 25% +6 pp, od 50% +11 pp, od 75% +16 pp. Preferowani są słabsi sąsiedzi, ale bez nich można zaatakować dowolnego dozwolonego sąsiada. W czasie wojny AI bez armii zawodowej dostaje wsparcie poborowe."
+ sw_tw_enable_total_war_desc:0 "Szansa AI na próbę wojny rośnie co tydzień: +1 pp, od 25% +6 pp, od 50% +11 pp, od 75% +16 pp. Preferowani są słabsi sąsiedzi, ale bez nich można zaatakować dowolnego dozwolonego sąsiada. W czasie wojny AI bez koszar dostaje wsparcie poborowe."
  sw_tw_disable_total_war:0 "Wstrzymaj wojnę totalną"
  sw_tw_disable_total_war_desc:0 "Wstrzymuje nowe automatyczne wojny i zeruje licznik pokoju. Nie kończy istniejących konfliktów."
  sw_tw_total_war:0 "Wojna totalna"
@@ -14,4 +14,4 @@
  country_sw_tw_weekly_war_chance_add:0 "Aktualna tygodniowa szansa na próbę wojny"
  country_sw_tw_weekly_war_chance_add_desc:0 "Wartość licznika pokojowego AI. Wzrasta co tydzień od 1 do 16 punktów procentowych zależnie od progu. Szansa jest sprawdzana tylko wtedy, gdy AI może podjąć kolejną próbę wojny. Modyfikator ma wyłącznie funkcję informacyjną."
  sw_tw_test_one_ai_war:0 "TEST: Wymuś jedną wojnę AI"
- sw_tw_test_one_ai_war_desc:0 "Diagnostyka: pomija szansę i blokadę, próbując natychmiast rozpocząć jedną wojnę między sąsiadującymi państwami AI w pokoju. Tylko do testowania zapisu."
+ sw_tw_test_one_ai_war_desc:0 "Diagnostyka: pomija losowanie i blokadę, próbując natychmiast rozpocząć jedną wojnę między sąsiadującymi państwami AI w pokoju. Tylko do testowania zapisu."

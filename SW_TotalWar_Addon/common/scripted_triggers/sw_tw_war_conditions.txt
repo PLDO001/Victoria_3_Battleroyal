@@ -1,0 +1,14 @@
+# Scripted direct wars must not target decentralized countries or countries
+# already committed to another play. No restriction on the target's strength.
+sw_tw_ready_to_attack = {
+    is_at_war = no
+    is_diplomatic_play_committed_participant = no
+    NOT = { is_country_type = decentralized }
+    is_subject = no
+}
+
+sw_tw_valid_neighbor = {
+    NOT = { this = scope:sw_tw_attacker }
+    sw_tw_ready_to_attack = yes
+    NOT = { has_truce_with = scope:sw_tw_attacker }
+}

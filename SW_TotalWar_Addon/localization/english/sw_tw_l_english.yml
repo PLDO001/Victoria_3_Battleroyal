@@ -1,6 +1,6 @@
 ﻿l_english:
  sw_tw_enable_total_war:0 "Enable Total War"
- sw_tw_enable_total_war_desc:0 "Peaceful AI nations increase their weekly chance to attempt war: +1pp normally, +6pp from 25%, +11pp from 50%, +16pp from 75%. Weaker neighbors are preferred, but any valid land neighbor can be attacked. Wartime AI with no regular army receives emergency conscript support."
+ sw_tw_enable_total_war_desc:0 "Peaceful AI nations increase their weekly chance to attempt war: +1pp normally, +6pp from 25%, +11pp from 50%, +16pp from 75%. Weaker neighbors are preferred, but any valid land neighbor can be attacked. Wartime AI with no barracks receives emergency conscript support."
  sw_tw_disable_total_war:0 "Pause Total War"
  sw_tw_disable_total_war_desc:0 "Stop new automated wars and reset peace counters. Existing wars continue."
  sw_tw_total_war:0 "Total War"

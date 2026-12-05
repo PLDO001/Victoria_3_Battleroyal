@@ -1,5 +1,5 @@
-﻿name="Shattered World - Total War Add-on v0.2.4 (Auto-start & Diagnostics)"
+﻿name="Shattered World - Total War Add-on v0.2.5 (AI Fix & Kuromi Compatibility)"
 path="mod/SW_TotalWar_Addon"
-version="0.2.4"
-supported_version="1.13.*"
+version="0.2.5"
+supported_version="1.15.*"
 tags={ "Gameplay" }
