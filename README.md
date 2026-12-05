@@ -1,13 +1,16 @@
 # Victoria_3_Battleroyal
 
-## Shattered World — Total War v0.2.5 Alpha
+## Shattered World — Total War v0.2.6 Alpha
 
-Experimental AI war fix and optional integration with [Kuromi's AI 8.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3227982912). Target: Victoria 3 1.15.*. Requires [Shattered World](https://steamcommunity.com/sharedfiles/filedetails/?id=2879990706); the supplied Shattered World archive declares 1.13.*, so its compatibility is NOT verified.
+Experimental Battle Royale add-on for Victoria 3 1.15.x. Required base: [Shattered World — Every State a Country (1.15 Updated)](https://steamcommunity.com/sharedfiles/filedetails/?id=3844840157). Its supplied archive declares 1.15.* and includes 676 starting state-country definitions.
 
-Load order: Shattered World → Kuromi's AI (optional) → Total War. Upstream mods are not included. No replacement of AI strategy files.
+Optional: [Kuromi's AI 8.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3227982912).
+
+Load order: Shattered World 1.15 Updated → Kuromi's AI (optional) → Total War. Do not enable the old Shattered World (2879990706) alongside the new edition. Start a new campaign. Third-party mods are not included.
 
 - [Polish installation and diagnostics](README_PL.md)
-- [Compatibility audit](docs/KUROMI_COMPATIBILITY.md)
+- [Target playset and audit](docs/TARGET_PLAYSET.md)
+- [Kuromi compatibility](docs/KUROMI_COMPATIBILITY.md)
 - [Changes](CHANGES.txt)
 
-**Not engine-tested.** Download source ZIP, copy the folder and .mod descriptor into your Victoria 3 mod directory, and start a fresh test campaign. The manual force-war decision is intended to isolate the play creation step.
+**Not engine-tested.** The declared target versions now match; this is not proof of working AI wars or full runtime compatibility. The manual force-war decision is intended to isolate the play creation step.

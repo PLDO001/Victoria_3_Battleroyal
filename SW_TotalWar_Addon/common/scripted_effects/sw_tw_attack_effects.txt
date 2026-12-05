@@ -195,7 +195,7 @@ sw_tw_wartime_conscription_effect = {
         limit = {
             is_player = no
             is_at_war = yes
-            country_has_building_type_levels = { target = bt:building_barracks value <= 0 }
+            country_has_building_type_levels = { target = bt:building_barrack value <= 0 }
             NOT = { has_variable = sw_tw_conscript_assist_done }
             capital ?= { always = yes }
         }

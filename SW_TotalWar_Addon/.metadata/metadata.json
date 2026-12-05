@@ -1,14 +1,15 @@
 {
   "name": "Shattered World — Total War Add-on",
   "id": "",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "supported_game_version": "1.15.*",
-  "short_description": "Experimental total war with optional Kuromi's AI 8.0 compatibility; revised weekly scheduler and attack diagnostics.",
+  "short_description": "Experimental Total War for Shattered World 1.15 Updated (Workshop 3844840157); optional Kuromi AI 8.0.",
   "tags": [
     "Gameplay"
   ],
   "relationships": [],
   "game_custom_data": {
     "multiplayer_synchronized": true
-  }
+  },
+  "game_id": "victoria3"
 }

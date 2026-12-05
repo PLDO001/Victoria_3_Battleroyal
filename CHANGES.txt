@@ -1,3 +1,5 @@
 v0.2.4: Default auto-start on new campaigns; monthly one-time fallback; pause/resume state; timed scheduler guard; defend-side filter relaxation; manual force-war diagnostic; debug country variables. NOT ENGINE TESTED.
 
 v0.2.5: target 1.15.*, optional Kuromi 8.0 compatibility; delayed country on_action scheduler with new guard; legacy event migration; remove normal-diplomacy gate for scripted war; shared neighbor rules; explicit defender; retry without chance reset on unconfirmed play; 100% bypasses RNG; barracks proxy replaces missing army_size trigger; add play texture. NOT ENGINE TESTED.
+
+v0.2.6: switch required base to Shattered World 1.15 Updated (Workshop 3844840157); document 676 starting countries and regional AI/performance changes; retain optional Kuromi 8.0; correct barracks building key to building_barrack as used in the supplied base history; no changes to starting buildings or war scheduling. NOT ENGINE TESTED.
